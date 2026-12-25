@@ -503,6 +503,19 @@ struct DllError{
 		}
 	} cBitmapFont;
 
+	union {
+		DllErrorCode code;
+		struct {
+			bool unmatchdRichPresenceProc1Injector : 1;
+			bool versionRichPresenceProc1Injector : 1;
+		};
+
+		std::string print() {
+			return PL(unmatchdRichPresenceProc1Injector)
+				 + PL(versionRichPresenceProc1Injector);
+		}
+	} richPresence;
+
 	void operator |= (DllError e)
 	{
 		this->mod.code |= e.mod.code;
@@ -523,6 +536,7 @@ struct DllError{
 		this->tooltipAndButton.code |= e.tooltipAndButton.code;
 		this->debug.code |= e.debug.code;
 		this->cBitmapFont.code |= e.cBitmapFont.code;
+		this->richPresence.code |= e.richPresence.code;
 	}
 
 	bool errorCheck() {
@@ -543,7 +557,8 @@ struct DllError{
 			|| this->mapView.code > 0
 			|| this->tooltipAndButton.code > 0
 			|| this->debug.code > 0
-			|| this->cBitmapFont.code > 0;
+			|| this->cBitmapFont.code > 0
+			|| this->richPresence.code > 0;
 	}
 
 	std::string print() {
@@ -581,7 +596,9 @@ struct DllError{
 			+ "--------------\n"
 			+ this->mod.print()
 			+ "--------------\n"
-			+ this->cBitmapFont.print();
+			+ this->cBitmapFont.print()
+			+ "--------------\n"
+			+ this->richPresence.print();
 	}
 
 	template <typename ... Args>
@@ -724,5 +741,9 @@ namespace Localization {
 }
 
 namespace CBitmapFont {
+	DllError Init(RunOptions option);
+}
+
+namespace RichPresence {
 	DllError Init(RunOptions option);
 }

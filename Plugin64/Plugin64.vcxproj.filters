@@ -91,6 +91,9 @@
     <Filter Include="ソース ファイル\app\c_bitmap_font">
       <UniqueIdentifier>{f8ed2661-ef23-4081-8e84-d27ec0e9e04d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\app\rich_presence">
+      <UniqueIdentifier>{7c39a9b5-2d5d-4a8e-9b4f-3b5c8d2a1e60}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="byte_pattern.h">
@@ -206,6 +209,9 @@
     <ClCompile Include="c_bitmap_font.cpp">
       <Filter>ソース ファイル\app\c_bitmap_font</Filter>
     </ClCompile>
+    <ClCompile Include="rich_presence.cpp">
+      <Filter>ソース ファイル\app\rich_presence</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -261,6 +267,9 @@
     </MASM>
     <MASM Include="c_bitmap_font_asm.asm">
       <Filter>ソース ファイル\app\c_bitmap_font</Filter>
+    </MASM>
+    <MASM Include="rich_presence_asm.asm">
+      <Filter>ソース ファイル\app\rich_presence</Filter>
     </MASM>
   </ItemGroup>
 </Project>

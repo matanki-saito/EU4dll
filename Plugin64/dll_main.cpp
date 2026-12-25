@@ -77,6 +77,9 @@ BOOL APIENTRY DllMain(HMODULE hModule,
 			// bitmapfont調整、スクロール量調整
 			e |= CBitmapFont::Init(options);
 
+			// Steam Rich Presence の UTF-8 変換
+			e |= RichPresence::Init(options);
+
 			Validator::Validate(e, options);
 		}
 	}else if (ulReasonForCall == DLL_PROCESS_DETACH){
