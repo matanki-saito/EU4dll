@@ -217,6 +217,7 @@ copy "$(TargetPath)" "C:\Program Files\Epic Games\EuropaUniversalis4\plugins"</C
     <ClCompile Include="validator.cpp" />
     <ClCompile Include="version.cpp" />
     <ClCompile Include="localization.cpp" />
+    <ClCompile Include="rich_presence.cpp" />
   </ItemGroup>
   <ItemGroup>
     <MASM Include="date_asm.asm" />
@@ -240,6 +241,7 @@ copy "$(TargetPath)" "C:\Program Files\Epic Games\EuropaUniversalis4\plugins"</C
     <MASM Include="c_bitmap_font_asm.asm" />
     <MASM Include="tooltip_and_button_asm.asm" />
     <MASM Include="localization_asm.asm" />
+    <MASM Include="rich_presence_asm.asm" />
     <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
